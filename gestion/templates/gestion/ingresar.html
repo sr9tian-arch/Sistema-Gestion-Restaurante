@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Iniciar sesión - Restaurante</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #263645,
+                #15232f
+            );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px #00000030;
+            width: 440px;
+            max-width: 100%;
+        }
+
+        .encabezado {
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 25px;
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+            background: #263645;
+            color: white;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }
+
+        h1 {
+            color: #263645;
+            font-size: 32px;
+            margin: 0 0 10px;
+        }
+
+        h2 {
+            color: #263645;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        label {
+            display: block;
+            color: #263645;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 22px;
+            margin-bottom: 8px;
+        }
+
+        .campo {
+            position: relative;
+        }
+
+        .icono-campo {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            color: #64748b;
+            pointer-events: none;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 14px 14px 14px 44px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #f8fafc;
+            color: #263645;
+            transition: 0.2s;
+        }
+
+        .campo input:focus {
+            outline: none;
+            border-color: #263645;
+            background: white;
+            box-shadow: 0 0 0 3px #26364515;
+        }
+
+        .campo-contrasena input {
+            padding-right: 75px;
+        }
+
+        .mostrar {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 5px;
+        }
+
+        .mostrar:hover {
+            color: #263645;
+        }
+
+        .boton-ingresar {
+            width: 100%;
+            padding: 15px;
+            margin-top: 28px;
+            background: #263645;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .boton-ingresar:hover {
+            background: #34495e;
+            transform: translateY(-1px);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #64748b;
+            outline-offset: 3px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 14px;
+            border-left: 5px solid #dc2626;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        .pie {
+            border-top: 1px solid #e5e7eb;
+            margin-top: 28px;
+            padding-top: 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .seguridad {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+
+            .login {
+                padding: 28px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="login">
+
+    <div class="encabezado">
+
+        <div class="logo">
+
+            <svg width="38" height="38"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M3 2v7a4 4 0 0 0 8 0V2"/>
+                <path d="M7 2v20"/>
+                <path d="M21 2c-3 0-5 4-5 8v3h5"/>
+                <path d="M21 2v20"/>
+
+            </svg>
+
+        </div>
+
+        <h1>Restaurante</h1>
+
+        <p class="subtitulo">
+            Sistema de gestión de restaurantes
+        </p>
+
+    </div>
+
+    <h2>Bienvenido</h2>
+
+    <p class="subtitulo">
+        Ingresa tus credenciales para continuar.
+    </p>
+
+    {% if form.errors %}
+
+        <div class="error" role="alert">
+
+            <strong>¡Atención!</strong>
+
+            <br>
+
+            Usuario o contraseña incorrectos.
+
+        </div>
+
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label for="{{ form.username.id_for_label }}">
+            Usuario
+        </label>
+
+        <div class="campo">
+
+            <svg class="icono-campo"
+                 width="19" height="19"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 aria-hidden="true">
+
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+            </svg>
+
+            {{ form.username }}
+
+        </div>
+
+        <label for="{{ form.password.id_for_label }}">
+            Contraseña
+        </label>
+
+        <div class="campo campo-contrasena">
+
+            <svg class="icono-campo"
+                 width="19" height="19"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 aria-hidden="true">
+
+                <rect x="4" y="10"
+                      width="16" height="11" rx="2"/>
+
+                <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+
+            </svg>
+
+            {{ form.password }}
+
+            <button type="button"
+                    class="mostrar"
+                    id="boton-contrasena"
+                    aria-controls="{{ form.password.id_for_label }}"
+                    hidden>
+
+                Mostrar
+
+            </button>
+
+        </div>
+
+        <input type="hidden"
+               name="next"
+               value="{{ next }}">
+
+        <button type="submit"
+                class="boton-ingresar">
+
+            Iniciar sesión &rarr;
+
+        </button>
+
+    </form>
+
+    <div class="pie">
+
+        <div class="seguridad">
+
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 aria-hidden="true">
+
+                <path d="M12 2 4 5v7c0 5 8 10 8 10s8-5 8-10V5z"/>
+                <path d="m8 12 3 3 5-6"/>
+
+            </svg>
+
+            Acceso exclusivo para empleados
+
+        </div>
+
+        Sistema de gestión interna
+
+    </div>
+
+</main>
+
+<script>
+
+    const usuario = document.querySelector(
+        ".campo input"
+    );
+
+    const contrasena = document.querySelector(
+        ".campo-contrasena input"
+    );
+
+    const boton = document.getElementById(
+        "boton-contrasena"
+    );
+
+    usuario.placeholder = "Ingresa tu usuario";
+
+    contrasena.placeholder = "Ingresa tu contraseña";
+
+    boton.hidden = false;
+
+    boton.addEventListener("click", function () {
+
+        if (contrasena.type === "password") {
+
+            contrasena.type = "text";
+            boton.textContent = "Ocultar";
+
+        } else {
+
+            contrasena.type = "password";
+            boton.textContent = "Mostrar";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

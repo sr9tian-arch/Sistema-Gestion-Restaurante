@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>
+        {% if producto %}
+            Editar producto
+        {% else %}
+            Registrar producto
+        {% endif %}
+        - Restaurante
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f5f7;
+            color: #263645;
+        }
+
+        /* ENCABEZADO */
+
+        header {
+            background: linear-gradient(
+                135deg, #263645, #15232f
+            );
+            color: white;
+            padding: 25px 35px;
+        }
+
+        .encabezado {
+            max-width: 1300px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            background: #ffffff18;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .marca h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        .marca p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .boton-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            color: #263645;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .boton-nav:hover {
+            background: #e2e8f0;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        main {
+            max-width: 1370px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #263645;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .volver:hover {
+            text-decoration: underline;
+        }
+
+        .icono {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .logo .icono {
+            width: 36px;
+            height: 36px;
+        }
+
+        /* TARJETA DEL FORMULARIO */
+
+        .tarjeta {
+            background: white;
+            padding: 35px;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            box-shadow: 0 3px 12px #00000008;
+            max-width: 720px;
+            margin: 0 auto 30px;
+        }
+
+        .titulo-formulario {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding-bottom: 25px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .icono-formulario {
+            width: 65px;
+            height: 65px;
+            background: #e8eef3;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icono-formulario .icono {
+            width: 32px;
+            height: 32px;
+        }
+
+        .titulo-formulario h2 {
+            font-size: 26px;
+            margin: 0 0 8px;
+        }
+
+        .titulo-formulario p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* CAMPOS DEL FORMULARIO */
+
+        .campo {
+            margin-bottom: 24px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 10px;
+            color: #263645;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input:not([type="hidden"]):not([type="checkbox"]),
+        select,
+        textarea {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: #263645;
+            font-family: inherit;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #263645;
+            background: white;
+            box-shadow: 0 0 0 3px #26364515;
+        }
+
+        .ayuda,
+        .helptext {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        /* DISPONIBILIDAD DEL PRODUCTO */
+
+        .disponibilidad {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .opcion-disponible {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .opcion-disponible label {
+            color: #166534;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #166534;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .disponibilidad p {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 12px 0 0;
+        }
+
+        /* MENSAJES DE VALIDACIÓN */
+
+        .errorlist {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .campo-con-error input,
+        .campo-con-error select,
+        .campo-con-error textarea {
+            border-color: #dc2626;
+        }
+
+        .mensaje {
+            max-width: 720px;
+            margin: 0 auto 25px;
+            padding: 18px 22px;
+            border-radius: 10px;
+            background: #e7edf2;
+            color: #263645;
+            border-left: 5px solid #263645;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .mensaje.success {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #16a34a;
+        }
+
+        .mensaje.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #dc2626;
+        }
+
+        .mensaje.warning {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #d97706;
+        }
+
+        .mensaje.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #2563eb;
+        }
+
+        /* INFORMACIÓN ADICIONAL */
+
+        .informacion {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #eff6ff;
+            color: #1e40af;
+            border-left: 4px solid #2563eb;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* BOTONES */
+
+        .acciones {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .boton {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .boton-verde {
+            background: #166534;
+            color: white;
+        }
+
+        .boton-verde:hover {
+            background: #14532d;
+        }
+
+        .boton-secundario {
+            background: #e8eef3;
+            color: #263645;
+        }
+
+        .boton-secundario:hover {
+            background: #dbe3eb;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #64748b;
+            outline-offset: 4px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* DISEÑO ADAPTABLE */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 22px;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .marca h1 {
+                font-size: 25px;
+            }
+
+            .tarjeta {
+                padding: 22px;
+            }
+
+            .titulo-formulario h2 {
+                font-size: 22px;
+            }
+
+            .acciones {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ICONOS DEL SISTEMA -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0"
+     height="0"
+     style="position:absolute;"
+     aria-hidden="true">
+
+    <symbol id="restaurante" viewBox="0 0 24 24">
+        <path d="M3 2v7a4 4 0 0 0 8 0V2"/>
+        <path d="M7 2v20"/>
+        <path d="M21 2c-3 0-5 4-5 8v3h5"/>
+        <path d="M21 2v20"/>
+    </symbol>
+
+    <symbol id="usuario-icono" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+    </symbol>
+
+    <symbol id="salir-icono" viewBox="0 0 24 24">
+        <path d="M10 3H4v18h6"/>
+        <path d="M9 12h12"/>
+        <path d="m16 7 5 5-5 5"/>
+    </symbol>
+
+    <symbol id="volver-icono" viewBox="0 0 24 24">
+        <path d="M20 12H4"/>
+        <path d="m10 6-6 6 6 6"/>
+    </symbol>
+
+    <symbol id="editar-icono" viewBox="0 0 24 24">
+        <path d="m15 5 4 4"/>
+        <path d="m4 16-1 5 5-1L21 7l-4-4z"/>
+    </symbol>
+
+    <symbol id="agregar-icono" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v8"/>
+        <path d="M8 12h8"/>
+    </symbol>
+
+    <symbol id="correcto-icono" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8 12 3 3 5-6"/>
+    </symbol>
+
+    <symbol id="informacion-icono" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 11v6"/>
+        <path d="M12 7h.01"/>
+    </symbol>
+
+</svg>
+
+
+<!-- ENCABEZADO -->
+
+<header>
+
+    <div class="encabezado">
+
+        <div class="marca">
+
+            <div class="logo">
+
+                <svg class="icono" aria-hidden="true">
+                    <use href="#restaurante"/>
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h1>Restaurante</h1>
+
+                <p>Gestión del menú</p>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <p class="usuario">
+
+                <svg class="icono" aria-hidden="true">
+                    <use href="#usuario-icono"/>
+                </svg>
+
+                <strong>{{ request.user.username }}</strong>
+
+            </p>
+
+            <form method="POST"
+                  action="{% url 'salir' %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="boton-nav">
+
+                    <svg class="icono" aria-hidden="true">
+                        <use href="#salir-icono"/>
+                    </svg>
+
+                    Cerrar sesión
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <a class="volver"
+       href="{% url 'panel_menu' %}">
+
+        <svg class="icono" aria-hidden="true">
+            <use href="#volver-icono"/>
+        </svg>
+
+        Volver al menú
+
+    </a>
+
+
+    <!-- NOTIFICACIONES -->
+
+    {% for mensaje in messages %}
+
+        <div class="mensaje {{ mensaje.level_tag }}"
+             role="alert">
+
+            {{ mensaje }}
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- FORMULARIO PRINCIPAL -->
+
+    <section class="tarjeta">
+
+        <div class="titulo-formulario">
+
+            <div class="icono-formulario">
+
+                <svg class="icono" aria-hidden="true">
+
+                    {% if producto %}
+
+                        <use href="#editar-icono"/>
+
+                    {% else %}
+
+                        <use href="#agregar-icono"/>
+
+                    {% endif %}
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                {% if producto %}
+
+                    <h2>Editar producto</h2>
+
+                    <p>
+                        Actualiza la información de
+                        {{ producto.nombre }}.
+                    </p>
+
+                {% else %}
+
+                    <h2>Registrar producto</h2>
+
+                    <p>
+                        Agrega un nuevo platillo o bebida
+                        al menú del restaurante.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- FORMULARIO DE DJANGO -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- ERRORES GENERALES -->
+
+            {{ form.non_field_errors }}
+
+
+            <!-- CAMPOS OCULTOS -->
+
+            {% for campo in form.hidden_fields %}
+
+                {{ campo }}
+
+                {{ campo.errors }}
+
+            {% endfor %}
+
+
+            <!-- CAMPOS VISIBLES -->
+
+            {% for campo in form.visible_fields %}
+
+
+                {% if campo.name == "disponible" %}
+
+                    <div class="disponibilidad">
+
+                        <div class="opcion-disponible">
+
+                            {{ campo }}
+
+                            {{ campo.label_tag }}
+
+                        </div>
+
+                        <p>
+
+                            Activa esta opción para habilitar
+                            el producto en el menú.
+
+                            Su disponibilidad para preparar
+                            también dependerá de su receta
+                            y de las existencias del inventario.
+
+                        </p>
+
+                        {% if campo.help_text %}
+
+                            <span class="ayuda">
+                                {{ campo.help_text }}
+                            </span>
+
+                        {% endif %}
+
+                        {{ campo.errors }}
+
+                    </div>
+
+
+                {% else %}
+
+                    <div class="campo {% if campo.errors %}campo-con-error{% endif %}">
+
+                        {{ campo.label_tag }}
+
+                        {{ campo }}
+
+
+                        {% if campo.name == "precio" %}
+
+                            <span class="ayuda">
+
+                                Precio de venta expresado
+                                en pesos mexicanos (MXN).
+
+                            </span>
+
+                        {% endif %}
+
+
+                        {% if campo.help_text %}
+
+                            <span class="ayuda">
+
+                                {{ campo.help_text }}
+
+                            </span>
+
+                        {% endif %}
+
+
+                        {{ campo.errors }}
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+
+            <!-- INFORMACIÓN ADICIONAL -->
+
+            <div class="informacion">
+
+                <svg class="icono" aria-hidden="true">
+                    <use href="#informacion-icono"/>
+                </svg>
+
+                <div>
+
+                    {% if producto %}
+
+                        Los cambios de precio se aplicarán
+                        a las nuevas líneas de pedido.
+                        Los productos registrados anteriormente
+                        conservarán su precio original.
+
+                    {% else %}
+
+                        Después de registrar el producto,
+                        podrás configurar su receta y los
+                        ingredientes necesarios para prepararlo.
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTONES DEL FORMULARIO -->
+
+            <div class="acciones">
+
+                <a class="boton boton-secundario"
+                   href="{% url 'panel_menu' %}">
+
+                    Cancelar
+
+                </a>
+
+
+                <button type="submit"
+                        class="boton boton-verde">
+
+                    <svg class="icono" aria-hidden="true">
+                        <use href="#correcto-icono"/>
+                    </svg>
+
+                    {% if producto %}
+
+                        Guardar cambios
+
+                    {% else %}
+
+                        Registrar producto
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <footer>
+
+        Restaurante &middot; Sistema de gestión interna
+
+    </footer>
+
+</main>
+
+</body>
+</html>

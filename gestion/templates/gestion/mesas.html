@@ -1,0 +1,528 @@
+
+{% extends "gestion/base.html" %}
+
+{% block titulo %}
+    Gestión de Mesas - Restaurante
+{% endblock %}
+
+{% block estilos %}
+
+<style>
+
+    .panel-mesas {
+        max-width: 1300px;
+        margin: auto;
+        color: #263645;
+    }
+
+    .panel-mesas * {
+        box-sizing: border-box;
+    }
+
+    .bienvenida-mesas {
+        margin-bottom: 30px;
+    }
+
+    .bienvenida-mesas h2 {
+        font-size: 30px;
+        margin: 0 0 10px;
+        color: #263645;
+    }
+
+    .bienvenida-mesas p {
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* CONTADORES DE MESAS */
+
+    .resumen-mesas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+
+    .indicador-mesas {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 3px 12px #00000008;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .icono-indicador {
+        width: 55px;
+        height: 55px;
+        background: #e8eef3;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .icono-indicador.verde {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .icono-indicador.rojo {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .indicador-mesas p {
+        margin: 0 0 8px;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .numero-indicador {
+        font-size: 30px;
+        font-weight: bold;
+    }
+
+    .numero-libre {
+        color: #166534;
+    }
+
+    .numero-ocupada {
+        color: #b91c1c;
+    }
+
+    /* LISTADO DE MESAS */
+
+    .titulo-mesas {
+        color: #263645;
+        font-size: 23px;
+        margin-bottom: 22px;
+    }
+
+    .contenedor-mesas {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+        gap: 24px;
+    }
+
+    .mesa {
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+        text-align: center;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 3px 12px #00000008;
+        transition: 0.2s;
+    }
+
+    .mesa:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 22px #00000015;
+    }
+
+    .mesa-libre {
+        border-top: 5px solid #16a34a;
+    }
+
+    .mesa-ocupada {
+        border-top: 5px solid #dc2626;
+    }
+
+    .icono-mesa {
+        width: 90px;
+        height: 90px;
+        border-radius: 20px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e8eef3;
+        color: #263645;
+    }
+
+    .mesa-libre .icono-mesa {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .mesa-ocupada .icono-mesa {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .mesa h3 {
+        color: #263645;
+        font-size: 25px;
+        margin: 0 0 15px;
+    }
+
+    .estado-mesa {
+        display: inline-block;
+        font-size: 14px;
+        font-weight: bold;
+        padding: 8px 16px;
+        border-radius: 20px;
+        margin-bottom: 22px;
+    }
+
+    .estado-libre {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .estado-ocupada {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .estado-otro {
+        background: #e8eef3;
+        color: #263645;
+    }
+
+    .boton-mesa {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        background: #263645;
+        color: white;
+        padding: 14px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .boton-mesa:hover {
+        background: #34495e;
+        color: white;
+        text-decoration: none;
+    }
+
+    .boton-mesa:focus-visible {
+        outline: 3px solid #64748b;
+        outline-offset: 4px;
+    }
+
+    .icono {
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+    }
+
+    .icono-mesa .icono {
+        width: 62px;
+        height: 62px;
+    }
+
+    .boton-mesa .icono {
+        width: 18px;
+        height: 18px;
+    }
+
+    .sin-mesas {
+        background: white;
+        color: #64748b;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        grid-column: 1 / -1;
+    }
+
+    .pie-mesas {
+        text-align: center;
+        margin-top: 40px;
+        padding: 25px;
+        border-top: 1px solid #e2e8f0;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    /* DISEÑO ADAPTABLE */
+
+    @media (max-width: 850px) {
+
+        .resumen-mesas {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .contenedor-mesas {
+            grid-template-columns: 1fr;
+        }
+
+        .bienvenida-mesas h2 {
+            font-size: 25px;
+        }
+
+        .mesa {
+            padding: 22px;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block contenido %}
+
+<div class="panel-mesas">
+
+    <!-- ICONOS DEL SISTEMA -->
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="0"
+         height="0"
+         style="position:absolute;"
+         aria-hidden="true">
+
+        <symbol id="icono-cuadricula" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </symbol>
+
+        <symbol id="icono-libre" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8 12 3 3 5-6"/>
+        </symbol>
+
+        <symbol id="icono-ocupada" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l4 2"/>
+        </symbol>
+
+        <symbol id="icono-mesa" viewBox="0 0 64 64">
+            <rect x="17" y="17" width="30"
+                  height="30" rx="5"/>
+            <rect x="24" y="5" width="16"
+                  height="8" rx="3"/>
+            <rect x="24" y="51" width="16"
+                  height="8" rx="3"/>
+            <rect x="5" y="24" width="8"
+                  height="16" rx="3"/>
+            <rect x="51" y="24" width="8"
+                  height="16" rx="3"/>
+        </symbol>
+
+        <symbol id="icono-flecha-mesa" viewBox="0 0 24 24">
+            <path d="M4 12h16"/>
+            <path d="m14 6 6 6-6 6"/>
+        </symbol>
+
+    </svg>
+
+
+    <!-- ENCABEZADO -->
+
+    <div class="bienvenida-mesas">
+
+        <h2>Gestión de mesas</h2>
+
+        <p>
+            Selecciona una mesa para administrar su pedido
+            y consultar su estado actual.
+        </p>
+
+    </div>
+
+
+    <!-- CONTADORES -->
+
+    <div class="resumen-mesas">
+
+        <div class="indicador-mesas">
+
+            <div class="icono-indicador">
+                <svg class="icono" aria-hidden="true">
+                    <use href="#icono-cuadricula"/>
+                </svg>
+            </div>
+
+            <div>
+
+                <p>Total de mesas</p>
+
+                <span class="numero-indicador">
+                    {{ mesas|length }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="indicador-mesas">
+
+            <div class="icono-indicador verde">
+                <svg class="icono" aria-hidden="true">
+                    <use href="#icono-libre"/>
+                </svg>
+            </div>
+
+            <div>
+
+                <p>Mesas libres</p>
+
+                <span class="numero-indicador numero-libre"
+                      id="total-libres">
+                    —
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="indicador-mesas">
+
+            <div class="icono-indicador rojo">
+                <svg class="icono" aria-hidden="true">
+                    <use href="#icono-ocupada"/>
+                </svg>
+            </div>
+
+            <div>
+
+                <p>Mesas ocupadas</p>
+
+                <span class="numero-indicador numero-ocupada"
+                      id="total-ocupadas">
+                    —
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TARJETAS DE MESAS -->
+
+    <h2 class="titulo-mesas">
+        Estado de las mesas
+    </h2>
+
+    <div class="contenedor-mesas">
+
+        {% for mesa in mesas %}
+
+            <div class="mesa mesa-{{ mesa.estado }}"
+                 data-estado="{{ mesa.estado }}">
+
+                <div class="icono-mesa">
+
+                    <svg class="icono" aria-hidden="true">
+                        <use href="#icono-mesa"/>
+                    </svg>
+
+                </div>
+
+                <h3>Mesa {{ mesa.numero }}</h3>
+
+
+                {% if mesa.estado == "libre" %}
+
+                    <span class="estado-mesa estado-libre">
+                        Libre
+                    </span>
+
+                {% elif mesa.estado == "ocupada" %}
+
+                    <span class="estado-mesa estado-ocupada">
+                        Ocupada
+                    </span>
+
+                {% else %}
+
+                    <span class="estado-mesa estado-otro">
+                        {{ mesa.get_estado_display }}
+                    </span>
+
+                {% endif %}
+
+
+                <a class="boton-mesa"
+                   href="{% url 'detalle_mesa' mesa.id %}">
+
+                    {% if mesa.estado == "libre" %}
+
+                        Abrir mesa
+
+                    {% else %}
+
+                        Ver pedido
+
+                    {% endif %}
+
+                    <svg class="icono" aria-hidden="true">
+                        <use href="#icono-flecha-mesa"/>
+                    </svg>
+
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="sin-mesas">
+                No hay mesas registradas.
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <footer class="pie-mesas">
+
+        Restaurante &middot; Sistema de gestión interna
+
+    </footer>
+
+</div>
+
+
+<!-- CALCULAR LOS CONTADORES -->
+
+<script>
+
+    const mesasLibres = document.querySelectorAll(
+        '.panel-mesas .mesa[data-estado="libre"]'
+    ).length;
+
+    const mesasOcupadas = document.querySelectorAll(
+        '.panel-mesas .mesa[data-estado="ocupada"]'
+    ).length;
+
+    document.getElementById(
+        "total-libres"
+    ).textContent = mesasLibres;
+
+    document.getElementById(
+        "total-ocupadas"
+    ).textContent = mesasOcupadas;
+
+</script>
+
+{% endblock %}

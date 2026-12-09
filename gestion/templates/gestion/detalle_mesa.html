@@ -1,0 +1,1344 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Detalle de Mesa - Restaurante</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f5f7;
+            color: #263645;
+        }
+
+        /* ENCABEZADO */
+
+        header {
+            background: linear-gradient(
+                135deg, #263645, #15232f
+            );
+            color: white;
+            padding: 25px 35px;
+        }
+
+        .encabezado {
+            max-width: 1300px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            background: #ffffff18;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .marca h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        .marca p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .usuario {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav form {
+            margin: 0;
+        }
+
+        .boton-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            color: #263645;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .boton-nav:hover {
+            background: #e2e8f0;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        main {
+            max-width: 1370px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #263645;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .volver:hover {
+            text-decoration: underline;
+        }
+
+        .distribucion {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 28px;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            box-shadow: 0 3px 12px #00000008;
+            margin-bottom: 24px;
+            min-width: 0;
+        }
+
+        .tarjeta h2 {
+            margin-top: 0;
+            color: #263645;
+        }
+
+        .tarjeta h3 {
+            margin-top: 0;
+            color: #263645;
+            font-size: 20px;
+        }
+
+        .texto-secundario {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .cabecera-mesa {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .identificacion-mesa {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .icono-mesa {
+            width: 70px;
+            height: 70px;
+            background: #e8eef3;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .identificacion-mesa h2 {
+            font-size: 28px;
+            margin: 0 0 8px;
+        }
+
+        .identificacion-mesa p {
+            margin: 0;
+            color: #64748b;
+        }
+
+        .estado-pedido {
+            border-top: 1px solid #e5e7eb;
+            margin-top: 22px;
+            padding-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* ESTADOS */
+
+        .estado {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .estado-libre,
+        .estado-confirmado,
+        .estado-listo,
+        .estado-pagado {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .estado-ocupada,
+        .estado-cancelado {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .estado-pendiente,
+        .estado-adicion {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+
+        .estado-en_preparacion {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .estado-entregado {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .estado-borrador {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        /* FORMULARIOS Y BOTONES */
+
+        label {
+            display: block;
+            color: #263645;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input:not([type="hidden"]),
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: #263645;
+            font-family: inherit;
+            font-size: 15px;
+            min-width: 0;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #263645;
+            box-shadow: 0 0 0 3px #26364515;
+            background: white;
+        }
+
+        .campos {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(100px, 1fr);
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .campos p {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .campos .errorlist {
+            grid-column: 1 / -1;
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 14px 30px;
+            border-radius: 8px;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #263645;
+            color: white;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #34495e;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #64748b;
+            outline-offset: 4px;
+        }
+
+        .boton-verde {
+            background: #166534;
+        }
+
+        .boton-verde:hover {
+            background: #14532d;
+        }
+
+        .boton-rojo {
+            background: #a32626;
+        }
+
+        .boton-rojo:hover {
+            background: #7f1d1d;
+        }
+
+        .boton-completo {
+            width: 100%;
+        }
+
+        /* PRODUCTOS DEL PEDIDO */
+
+        .lista-productos {
+            display: grid;
+            gap: 15px;
+        }
+
+        .producto {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .producto-cancelado {
+            background: #f8fafc;
+            border-left: 4px solid #dc2626;
+        }
+
+        .producto-cancelado .nombre-producto {
+            color: #64748b;
+            text-decoration: line-through;
+        }
+
+        .cabecera-producto {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nombre-producto {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .precio-producto {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .cantidad-producto {
+            color: #475569;
+            font-size: 14px;
+            margin: 15px 0 0;
+        }
+
+        .acciones-producto {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .form-cantidad {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .form-cantidad input {
+            width: 85px;
+        }
+
+        .form-cancelacion {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .form-cancelacion input {
+            flex: 1 1 180px;
+        }
+
+        .solicitud-pendiente {
+            background: #fff7ed;
+            color: #c2410c;
+            padding: 14px;
+            border-left: 4px solid #ea580c;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+
+        .sin-productos {
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 10px;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* RESUMEN DEL PEDIDO */
+
+        .resumen-total {
+            background: linear-gradient(
+                135deg, #263645, #15232f
+            );
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+
+        .resumen-total p {
+            color: #cbd5e1;
+            font-size: 15px;
+            margin: 0 0 12px;
+        }
+
+        .importe-total {
+            font-size: 38px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .resumen-total .moneda {
+            font-size: 13px;
+            margin-top: 12px;
+            color: #cbd5e1;
+        }
+
+        .acciones-pedido {
+            display: grid;
+            gap: 14px;
+        }
+
+        .acciones-pedido form {
+            margin: 0;
+        }
+
+        /* NOTIFICACIONES */
+
+        .aviso {
+            padding: 18px 20px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            font-size: 15px;
+            line-height: 1.6;
+            background: #e7edf2;
+            border-left: 5px solid #263645;
+        }
+
+        .aviso.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #dc2626;
+        }
+
+        .aviso.success {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #16a34a;
+        }
+
+        .aviso.warning {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #d97706;
+        }
+
+        .aviso.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #2563eb;
+        }
+
+        .icono {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .logo .icono {
+            width: 36px;
+            height: 36px;
+        }
+
+        .icono-mesa .icono {
+            width: 45px;
+            height: 45px;
+        }
+
+        .titulo-con-icono {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .titulo-con-icono h3 {
+            margin: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 20px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+
+        /* DISEÑO ADAPTABLE */
+
+        @media (max-width: 900px) {
+
+            .distribucion {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 22px;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .tarjeta {
+                padding: 20px;
+            }
+
+            .marca h1 {
+                font-size: 25px;
+            }
+
+            .campos {
+                grid-template-columns: 1fr;
+            }
+
+            .form-cancelacion button {
+                width: 100%;
+            }
+
+            .importe-total {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ICONOS DEL SISTEMA -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0"
+     height="0"
+     style="position:absolute;"
+     aria-hidden="true">
+
+    <symbol id="restaurante" viewBox="0 0 24 24">
+        <path d="M3 2v7a4 4 0 0 0 8 0V2"/>
+        <path d="M7 2v20"/>
+        <path d="M21 2c-3 0-5 4-5 8v3h5"/>
+        <path d="M21 2v20"/>
+    </symbol>
+
+    <symbol id="mesa-icono" viewBox="0 0 64 64">
+        <rect x="17" y="17" width="30" height="30" rx="5"/>
+        <rect x="24" y="5" width="16" height="8" rx="3"/>
+        <rect x="24" y="51" width="16" height="8" rx="3"/>
+        <rect x="5" y="24" width="8" height="16" rx="3"/>
+        <rect x="51" y="24" width="8" height="16" rx="3"/>
+    </symbol>
+
+    <symbol id="inicio-icono" viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7"/>
+        <path d="M5 9v12h14V9"/>
+        <path d="M9 21v-7h6v7"/>
+    </symbol>
+
+    <symbol id="salir-icono" viewBox="0 0 24 24">
+        <path d="M10 3H4v18h6"/>
+        <path d="M9 12h12"/>
+        <path d="m16 7 5 5-5 5"/>
+    </symbol>
+
+    <symbol id="volver-icono" viewBox="0 0 24 24">
+        <path d="M20 12H4"/>
+        <path d="m10 6-6 6 6 6"/>
+    </symbol>
+
+    <symbol id="agregar-icono" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v8"/>
+        <path d="M8 12h8"/>
+    </symbol>
+
+    <symbol id="pedido-icono" viewBox="0 0 24 24">
+        <rect x="5" y="4" width="14" height="18" rx="2"/>
+        <rect x="9" y="2" width="6" height="4" rx="1"/>
+        <path d="M9 11h6"/>
+        <path d="M9 15h6"/>
+        <path d="M9 19h6"/>
+    </symbol>
+
+    <symbol id="correcto-icono" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8 12 3 3 5-6"/>
+    </symbol>
+
+    <symbol id="eliminar-icono" viewBox="0 0 24 24">
+        <path d="M3 6h18"/>
+        <path d="M9 6V3h6v3"/>
+        <path d="m5 6 1 15h12l1-15"/>
+        <path d="M10 10v7"/>
+        <path d="M14 10v7"/>
+    </symbol>
+
+</svg>
+
+
+<!-- ENCABEZADO -->
+
+<header>
+
+    <div class="encabezado">
+
+        <div class="marca">
+
+            <div class="logo">
+
+                <svg class="icono" aria-hidden="true">
+                    <use href="#restaurante"/>
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h1>Restaurante</h1>
+
+                <p>Gestión de pedidos</p>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <p class="usuario">
+                Usuario:
+                <strong>{{ request.user.username }}</strong>
+            </p>
+
+            <nav>
+
+                <a class="boton-nav"
+                   href="{% url 'inicio' %}">
+
+                    <svg class="icono" aria-hidden="true">
+                        <use href="#inicio-icono"/>
+                    </svg>
+
+                    Inicio
+
+                </a>
+
+                <form method="POST"
+                      action="{% url 'salir' %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="boton-nav">
+
+                        <svg class="icono" aria-hidden="true">
+                            <use href="#salir-icono"/>
+                        </svg>
+
+                        Cerrar sesión
+
+                    </button>
+
+                </form>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <a class="volver"
+       href="{% url 'lista_mesas' %}">
+
+        <svg class="icono" aria-hidden="true">
+            <use href="#volver-icono"/>
+        </svg>
+
+        Volver a las mesas
+
+    </a>
+
+
+    <!-- NOTIFICACIONES -->
+
+    {% for mensaje in messages %}
+
+        <div class="aviso {{ mensaje.level_tag }}"
+             role="alert">
+
+            {% if mensaje.level_tag == "error" %}
+
+                <strong>¡Atención!</strong>
+
+            {% endif %}
+
+            {{ mensaje }}
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- INFORMACIÓN DE LA MESA -->
+
+    <section class="tarjeta">
+
+        <div class="cabecera-mesa">
+
+            <div class="identificacion-mesa">
+
+                <div class="icono-mesa">
+
+                    <svg class="icono" aria-hidden="true">
+                        <use href="#mesa-icono"/>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2>Mesa {{ mesa.numero }}</h2>
+
+                    {% if pedido %}
+
+                        <p>Pedido número {{ pedido.id }}</p>
+
+                    {% else %}
+
+                        <p>Sin pedido abierto</p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <span class="estado estado-{{ mesa.estado }}">
+                {{ mesa.get_estado_display }}
+            </span>
+
+        </div>
+
+        {% if pedido %}
+
+            <div class="estado-pedido">
+
+                <strong>Estado del pedido</strong>
+
+                <span class="estado estado-{{ pedido.estado }}">
+                    {{ pedido.get_estado_display }}
+                </span>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    {% if pedido %}
+
+        <div class="distribucion">
+
+            <div>
+
+                <!-- AGREGAR PRODUCTOS -->
+
+                {% if pedido.estado == "borrador" or pedido.estado == "pendiente" or pedido.estado == "en_preparacion" or pedido.estado == "listo" %}
+
+                    <section class="tarjeta">
+
+                        <div class="titulo-con-icono">
+
+                            <svg class="icono" aria-hidden="true">
+                                <use href="#agregar-icono"/>
+                            </svg>
+
+                            <h3>Agregar producto</h3>
+
+                        </div>
+
+                        <form method="POST"
+                              action="{% url 'agregar_producto' mesa.id %}">
+
+                            {% csrf_token %}
+
+                            <div class="campos">
+
+                                {{ form_producto.as_p }}
+
+                            </div>
+
+                            <button type="submit"
+                                    class="boton-completo">
+
+                                <svg class="icono" aria-hidden="true">
+                                    <use href="#agregar-icono"/>
+                                </svg>
+
+                                Agregar al pedido
+
+                            </button>
+
+                        </form>
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- PRODUCTOS DEL PEDIDO -->
+
+                <section class="tarjeta">
+
+                    <div class="titulo-con-icono">
+
+                        <svg class="icono" aria-hidden="true">
+                            <use href="#pedido-icono"/>
+                        </svg>
+
+                        <h3>Productos del pedido</h3>
+
+                    </div>
+
+                    <div class="lista-productos">
+
+                        {% for detalle in detalles %}
+
+                            <article class="producto {% if detalle.cancelado %}producto-cancelado{% endif %}">
+
+                                <div class="cabecera-producto">
+
+                                    <div>
+
+                                        <div class="nombre-producto">
+
+                                            {{ detalle.producto.nombre }}
+
+                                        </div>
+
+                                        <div class="precio-producto">
+
+                                            ${{ detalle.precio_unitario }} por unidad
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- ESTADO DEL PRODUCTO -->
+
+                                    {% if detalle.cancelado %}
+
+                                        <span class="estado estado-cancelado">
+                                            Cancelado
+                                        </span>
+
+                                    {% elif detalle.confirmado %}
+
+                                        <span class="estado estado-confirmado">
+                                            Confirmado
+                                        </span>
+
+                                    {% elif pedido.estado == "borrador" %}
+
+                                        <span class="estado estado-borrador">
+                                            Borrador
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="estado estado-adicion">
+                                            Adición sin confirmar
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- MODIFICAR CANTIDAD Y ELIMINAR -->
+
+                                {% if pedido.estado == "borrador" %}
+
+                                    <div class="acciones-producto">
+
+                                        <form method="POST"
+                                              class="form-cantidad"
+                                              action="{% url 'modificar_cantidad' mesa.id detalle.id %}">
+
+                                            {% csrf_token %}
+
+                                            <input type="number"
+                                                   name="cantidad"
+                                                   value="{{ detalle.cantidad }}"
+                                                   min="1"
+                                                   max="100"
+                                                   step="1"
+                                                   aria-label="Cantidad de {{ detalle.producto.nombre }}"
+                                                   required>
+
+                                            <button type="submit">
+
+                                                Actualizar cantidad
+
+                                            </button>
+
+                                        </form>
+
+
+                                        <form method="POST"
+                                              action="{% url 'eliminar_producto' mesa.id detalle.id %}">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit"
+                                                    class="boton-rojo">
+
+                                                <svg class="icono" aria-hidden="true">
+                                                    <use href="#eliminar-icono"/>
+                                                </svg>
+
+                                                Eliminar
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <p class="cantidad-producto">
+
+                                        <strong>Cantidad:</strong>
+                                        {{ detalle.cantidad }}
+
+                                    </p>
+
+                                {% endif %}
+
+
+                                <!-- ELIMINAR ADICIONES -->
+
+                                {% if not detalle.confirmado %}
+
+                                    {% if pedido.estado == "pendiente" or pedido.estado == "en_preparacion" %}
+
+                                        <div class="acciones-producto">
+
+                                            <form method="POST"
+                                                  action="{% url 'eliminar_adicion' mesa.id detalle.id %}">
+
+                                                {% csrf_token %}
+
+                                                <button type="submit"
+                                                        class="boton-rojo">
+
+                                                    <svg class="icono" aria-hidden="true">
+                                                        <use href="#eliminar-icono"/>
+                                                    </svg>
+
+                                                    Eliminar adición
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                {% endif %}
+
+
+                                <!-- SOLICITUDES DE CANCELACIÓN -->
+
+                                {% if detalle.cancelacion_pendiente %}
+
+                                    <div class="solicitud-pendiente">
+
+                                        Solicitud de cancelación pendiente
+                                        de autorización.
+
+                                    </div>
+
+                                {% elif detalle.confirmado and not detalle.cancelado and detalle.tiene_consumo %}
+
+                                    {% if detalle.estado_cocina == "pendiente" %}
+
+                                        {% if pedido.estado == "pendiente" or pedido.estado == "en_preparacion" %}
+
+                                            <form method="POST"
+                                                  class="form-cancelacion"
+                                                  action="{% url 'solicitar_cancelacion' mesa.id detalle.id %}">
+
+                                                {% csrf_token %}
+
+                                                <input type="text"
+                                                       name="motivo"
+                                                       placeholder="Motivo de cancelación"
+                                                       aria-label="Motivo de cancelación"
+                                                       maxlength="250"
+                                                       required>
+
+                                                <button type="submit"
+                                                        class="boton-rojo">
+
+                                                    Solicitar cancelación
+
+                                                </button>
+
+                                            </form>
+
+                                        {% endif %}
+
+                                    {% endif %}
+
+                                {% endif %}
+
+                            </article>
+
+                        {% empty %}
+
+                            <div class="sin-productos">
+
+                                Todavía no hay productos en este pedido.
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RESUMEN Y ACCIONES DEL PEDIDO -->
+
+            <aside>
+
+                <div class="resumen-total">
+
+                    <p>Total del pedido</p>
+
+                    <div class="importe-total">
+
+                        ${{ pedido.total }}
+
+                    </div>
+
+                    <div class="moneda">
+
+                        Pesos mexicanos (MXN)
+
+                    </div>
+
+                </div>
+
+
+                <section class="tarjeta">
+
+                    <h3>Acciones del pedido</h3>
+
+                    <div class="acciones-pedido">
+
+
+                        <!-- CONFIRMAR ADICIONES -->
+
+                        {% if hay_adiciones %}
+
+                            <form method="POST"
+                                  action="{% url 'confirmar_adiciones' mesa.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="boton-verde boton-completo">
+
+                                    <svg class="icono" aria-hidden="true">
+                                        <use href="#correcto-icono"/>
+                                    </svg>
+
+                                    Confirmar adiciones
+
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+
+                        <!-- REGISTRAR ENTREGA -->
+
+                        {% if pedido.estado == "listo" %}
+
+                            <form method="POST"
+                                  action="{% url 'registrar_entrega' mesa.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="boton-verde boton-completo">
+
+                                    <svg class="icono" aria-hidden="true">
+                                        <use href="#correcto-icono"/>
+                                    </svg>
+
+                                    Marcar como entregado
+
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+
+                        <!-- CONFIRMAR PEDIDO -->
+
+                        {% if pedido.estado == "borrador" and detalles %}
+
+                            <form method="POST"
+                                  action="{% url 'confirmar_pedido' mesa.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="boton-verde boton-completo">
+
+                                    <svg class="icono" aria-hidden="true">
+                                        <use href="#correcto-icono"/>
+                                    </svg>
+
+                                    Confirmar pedido
+
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+
+                        {% if pedido.estado == "pendiente" and not hay_adiciones %}
+
+                            <div class="sin-productos">
+
+                                El pedido está pendiente de preparación.
+
+                            </div>
+
+                        {% elif pedido.estado == "en_preparacion" and not hay_adiciones %}
+
+                            <div class="sin-productos">
+
+                                Cocina está preparando los productos.
+
+                            </div>
+
+                        {% elif pedido.estado == "entregado" %}
+
+                            <div class="sin-productos">
+
+                                El pedido fue entregado y está pendiente de cobro.
+
+                            </div>
+
+                        {% elif pedido.estado == "borrador" and not detalles %}
+
+                            <div class="sin-productos">
+
+                                Agrega productos para confirmar el pedido.
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- ABRIR UN NUEVO PEDIDO -->
+
+        <section class="tarjeta">
+
+            <div class="sin-productos">
+
+                <svg class="icono"
+                     style="width:48px; height:48px;"
+                     aria-hidden="true">
+
+                    <use href="#pedido-icono"/>
+
+                </svg>
+
+                <h3>Esta mesa no tiene pedidos abiertos</h3>
+
+                <p>
+
+                    Abre un nuevo pedido para comenzar
+                    a registrar los productos del cliente.
+
+                </p>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="boton-verde">
+
+                        <svg class="icono" aria-hidden="true">
+                            <use href="#agregar-icono"/>
+                        </svg>
+
+                        Abrir pedido
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <footer>
+
+        Restaurante &middot; Sistema de gestión interna
+
+    </footer>
+
+</main>
+
+</body>
+</html>
